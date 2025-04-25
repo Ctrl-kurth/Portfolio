@@ -5,7 +5,7 @@ const HeroSection = () => {
     <section className="bg-white py-20 px-4">
       <div className="max-w-7xl mx-auto text-center">
         <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-          Welcome to MyApp
+          Welcome to My Portfolio
         </h1>
         <p className="text-lg md:text-xl text-gray-600 mb-8">
           Build something amazing with Next.js and Tailwind CSS.
