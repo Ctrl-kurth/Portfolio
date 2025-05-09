@@ -2,9 +2,10 @@ import React from 'react';
 
 const TechStack: React.FC = () => {
   return (
-    <section className="bg-white py-16 px-4">
+    <section className="bg-black py-16 ">
+      <div className='bg-gray-900 w-screen h-9'></div>
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-5xl font-bold text-center text-white  mt-12 mb-12">
           Tech Stack
         </h2>
         <div className="flex flex-wrap justify-center gap-6">

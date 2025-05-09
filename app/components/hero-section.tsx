@@ -2,18 +2,21 @@ import React from 'react';
 
 const HeroSection = () => {
   return (
-    <section className="bg-white py-20 px-4">
-      <div className="max-w-7xl mx-auto text-center">
-        <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-          Welcome to My Portfolio
-        </h1>
-        <p className="text-lg md:text-xl text-gray-600 mb-8">
-          Build something amazing with Next.js and Tailwind CSS.
-        </p>
-        <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
-          Get Started
-        </button>
+    <section className="bg-black h-screen">
+      <div className='flex'>
+
+        <div className='w-1/2 h-screen p-20'>
+        <div className="flex flex-col justify-center h-full  text-white px-2">
+      <h1 className='text-9xl'>Kurth Angelo Espiritu</h1>
+      <p className='pt-10 text-2xl'>I am Computer Engineering student in <span className='text-gray-400'>Pamantasan ng Lungsod ng Maynila</span>.fsdjfsdklajfkldjklsadjfklsadjffjsdklfjsdkffjfh rweh rrwerej klwjrwaejrk jrkwlejr awjerkaw jrkawejr jksfj wfek </p>
+
       </div>
+        </div>
+        <div className='w-1/2'>
+          
+        </div>
+      </div>
+     
     </section>
   );
 };
