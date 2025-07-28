@@ -17,7 +17,7 @@ const Home = () => {
           <About/>
           <TechStack/>
           <Projects/>
-          <Contact/>
+          <Contact showModal={false} closeModal={() => {}} />
           <Footer/>
       </>
   )

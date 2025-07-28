@@ -16,7 +16,7 @@ const About = () => {
               className="rounded-full mx-auto"
             />
           </div>
-          <div className="md:w-2/3 text-center md:text-left">
+          <div className="md:w-2/3 text-center md:text-left" style={{ textAlign: 'justify' }}>
             <p className="text-lg mb-4">
               Hello, I’m Kurth Angelo Espiritu, a dedicated Computer Engineering student at Pamantasan ng Lungsod ng Maynila. I am currently focused on building a strong foundation in the field of technology as I prepare to pursue a career in software and web development.
 

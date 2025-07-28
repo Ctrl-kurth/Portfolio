@@ -26,12 +26,25 @@ const Navbar = () => {
           />
         </div>
         <div className="hidden md:flex">
-          <ul className="flex gap-6">
-            <li className="hover:text-gray-300 cursor-pointer">Home</li>
-            <li className="hover:text-gray-300 cursor-pointer"><a href="#about">About</a></li>
-            <li className="hover:text-gray-300 cursor-pointer" onClick={handleContactClick}>Contact</li>
-            <li className="hover:text-gray-300 cursor-pointer">Project</li>
+         <ul className="flex gap-6">
+            <li className="relative group cursor-pointer">
+                <span className="hover:text-gray-300">Home</span>
+                 <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </li>
+            <li className="relative group cursor-pointer">
+              <a href="#about" className="hover:text-gray-300">About</a>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </li>
+            <li className="relative group cursor-pointer" onClick={handleContactClick}>
+              <span className="hover:text-gray-300">Contact</span>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </li>
+            <li className="relative group cursor-pointer">
+              <span className="hover:text-gray-300">Project</span>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </li>
           </ul>
+
         </div>
         <div className="md:hidden">
           <button onClick={() => setIsOpen(!isOpen)}>
