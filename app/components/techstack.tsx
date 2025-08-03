@@ -3,7 +3,6 @@ import React from 'react';
 const TechStack: React.FC = () => {
   return (
     <section className="bg-black py-16 ">
-      <div className='bg-gray-900 w-screen h-9'></div>
       <div className="max-w-6xl mx-auto">
         <h2 className="text-5xl font-bold text-center text-white  mt-12 mb-12">
           Tech Stack

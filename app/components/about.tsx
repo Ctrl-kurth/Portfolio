@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const About = () => {
   return (
-    <section id="about" className="pbg-black h-screen ">
+    <section id="about" className="bg-black py-16">
       <div className="container mx-auto px-4 md:px-0">
         <h2 className="text-3xl font-bold text-center mb-8">About Me</h2>
         <div className="flex flex-col md:flex-row items-center justify-center md:space-x-8">

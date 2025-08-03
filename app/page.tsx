@@ -13,7 +13,6 @@ const Home = () => {
       <>
           <Navbar/>
           <HeroSection/>
-          <div className='bg-gray-900 w-screen h-9'></div>
           <About/>
           <TechStack/>
           <Projects/>

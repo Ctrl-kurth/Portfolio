@@ -20,7 +20,7 @@ const Navbar = () => {
         {/* Logo only */}
         <div>
           <img 
-            src="/logo.png" 
+            src="/logo-new.png" 
             alt="Logo" 
             className="h-10 w-10 rounded-full object-cover" 
           />
