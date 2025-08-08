@@ -25,7 +25,7 @@ While I am still in the early stages of my journey, I am actively learning and e
             <div className="flex flex-col md:flex-row justify-center md:justify-start space-y-4 md:space-y-0 md:space-x-8">
               <div>
                 <h3 className="font-bold">Contact Details</h3>
-                <p>Email: <a href="mailto:kurthangelo.espiritu@gmail.com">kurthangelo.espiritu@gmail.com</a></p>
+                <p>Email: <a href="mailto:kurtangeloespiritu022@gmail.com">kurtangeloespiritu022@gmail.com</a></p>
                 <p>Phone: +63 939 770 8497</p>
               </div>
               <div>
