@@ -9,7 +9,7 @@ const techItems = [
   { name: 'TypeScript', icon: <SiTypescript className="text-blue-600" /> },
   { name: 'Python', icon: <FaPython className="text-blue-400" /> },
   { name: 'React', icon: <FaReact className="text-cyan-400" /> },
-  { name: 'Next.js', icon: <SiNextdotjs className="text-white" /> },
+  { name: 'Next.js', icon: <SiNextdotjs className="text-black dark:text-white" /> },
   { name: 'Tailwind CSS', icon: <SiTailwindcss className="text-cyan-500" /> },
   { name: 'Git', icon: <FaGitAlt className="text-orange-600" /> },
   { name: 'GitHub', icon: <FaGithub className="text-gray-800 dark:text-white" /> },
@@ -19,7 +19,7 @@ const TechStack: React.FC = () => {
   return (
     <section className="py-16">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-5xl font-bold text-center text-white mt-12 mb-12">
+  <h2 className="text-5xl font-bold text-center text-black dark:text-white mt-12 mb-12">
           Tech Stack
         </h2>
         <div className="flex flex-wrap justify-center gap-10">

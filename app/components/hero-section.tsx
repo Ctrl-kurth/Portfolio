@@ -7,7 +7,7 @@ const HeroSection = () => {
       <div className='flex flex-col md:flex-row'>
 
         <div className='w-full md:w-1/2 h-screen p-8 md:p-20'>
-          <div className="flex flex-col justify-center h-full text-white px-2">
+          <div className="flex flex-col justify-center h-full text-black dark:text-white px-2">
             <h1 className='text-4xl md:text-6xl font-bold mb-6'>Hi, I'm Kurth Angelo</h1>
 
             {/* Typing Animation */}

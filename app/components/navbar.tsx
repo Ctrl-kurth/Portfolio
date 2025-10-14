@@ -15,7 +15,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className=" text-white px-4 py-3">
+  <nav className="text-white px-4 py-3">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo only */}
         <div>
@@ -28,20 +28,20 @@ const Navbar = () => {
         <div className="hidden md:flex">
          <ul className="flex gap-6">
             <li className="relative group cursor-pointer">
-                <span className="hover:text-gray-300">Home</span>
-                 <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+                <span className="hover:text-white">Home</span>
+                 <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
             <li className="relative group cursor-pointer">
-              <a href="#about" className="hover:text-gray-300">About</a>
-              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+              <a href="#about" className="hover:text-white">About</a>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
             <li className="relative group cursor-pointer" onClick={handleContactClick}>
-              <span className="hover:text-gray-300">Contact</span>
-              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+              <span className="hover:text-white">Contact</span>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
             <li className="relative group cursor-pointer">
-              <span className="hover:text-gray-300">Project</span>
-              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full"></span>
+              <span className="hover:text-white">Project</span>
+              <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
           </ul>
 

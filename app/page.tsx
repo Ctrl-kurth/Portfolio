@@ -10,6 +10,8 @@ import Contact from './components/contact';
 import AnimateOnScroll from './components/AnimateOnScroll';
 import LightRays from './components/LightRays';
 
+import Chatbot from './components/Chatbot';
+
 const Home = () => {
   return (
     <>
@@ -33,6 +35,7 @@ const Home = () => {
         <Contact showModal={false} closeModal={() => {}} />
       </AnimateOnScroll>
       <Footer />
+      <Chatbot />
     </>
   );
 };
