@@ -29,7 +29,7 @@ interface LightRaysProps {
   className?: string;
 }
 
-const DEFAULT_COLOR = "#ffffff";
+const DEFAULT_COLOR = "#e4e4e2ff";
 
 const hexToRgb = (hex: string): [number, number, number] => {
   const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -126,7 +126,6 @@ const LightRays: React.FC<LightRaysProps> = ({
     const initializeWebGL = async () => {
       if (!containerRef.current) return;
 
-      await new Promise((resolve) => setTimeout(resolve, 10));
 
       if (!containerRef.current) return;
 

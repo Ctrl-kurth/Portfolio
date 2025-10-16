@@ -1,31 +1,66 @@
+"use client";
 
-'use client';
-
-import React, { useState } from 'react';
-import './Chatbot.css';
+import { useState, useEffect, useRef } from "react";
+import "./Chatbot.css"; // <-- THIS LINE IS VERY IMPORTANT
 
 const Chatbot = () => {
+  const [message, setMessage] = useState("");
+  const [chatHistory, setChatHistory] = useState<{ role: string; parts: { text: string }[] }[]>([]);
+  const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<{ role: string; content: string }[]>([]);
-  const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = async () => {
-    if (input.trim() === '') return;
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
-    const newMessages = [...messages, { role: 'user', content: input }];
-    setMessages(newMessages);
-    setInput('');
+  useEffect(() => {
+    scrollToBottom();
+  }, [chatHistory]);
 
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ message: input }),
-    });
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+    setLoading(true);
+    const userMessage = { role: "user", parts: [{ text: message }] };
 
-    const data = await response.json();
-    setMessages([...newMessages, { role: 'assistant', content: data.text }]);
+    setChatHistory(prev => [...prev, userMessage]);
+    const currentMessage = message;
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: currentMessage }),
+      });
+
+      if (!response.body) throw new Error("Response body is null");
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let fullResponse = "";
+
+      setChatHistory(prev => [...prev, { role: "model", parts: [{ text: "" }] }]);
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        
+        fullResponse += decoder.decode(value, { stream: true });
+
+        setChatHistory(prev => {
+          const newHistory = [...prev];
+          newHistory[newHistory.length - 1].parts[0].text = fullResponse;
+          return newHistory;
+        });
+      }
+    } catch (error) {
+      console.error("Error fetching response:", error);
+      setChatHistory(prev => [...prev, { role: "model", parts: [{ text: "Sorry, something went wrong." }] }]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -37,26 +72,28 @@ const Chatbot = () => {
       </button>
       {isOpen && (
         <div className="chatbot-window">
-          <div className="chatbot-header">Chat with me</div>
+          <div className="chatbot-header">AI Assistant</div>
           <div className="chatbot-messages">
-            {messages.map((msg, index) => (
-              <div key={index} className={`message ${msg.role}`}>
-                {msg.content}
+            {chatHistory.map((chatItem, index) => (
+              <div key={index} className={`message ${chatItem.role}`}>
+                {chatItem.parts[0].text}
               </div>
             ))}
+            <div ref={messagesEndRef} />
           </div>
-          <div className="chatbot-input-container">
+          <form onSubmit={handleSubmit} className="chatbot-input-container">
             <input
               type="text"
               className="chatbot-input"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Type your message..."
+              disabled={loading}
             />
-            <button className="chatbot-send-button" onClick={handleSend}>
+            <button type="submit" className="chatbot-send-button" disabled={loading}>
               Send
             </button>
-          </div>
+          </form>
         </div>
       )}
     </div>
