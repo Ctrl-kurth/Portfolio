@@ -19,9 +19,8 @@ export async function POST(req: Request) {
     const model = genAI.getGenerativeModel({
       model: "gemini-2.5-pro",
       // Add a system instruction to define the chatbot's persona and task
-      systemInstruction: `You are Kurth Angelo's personal AI assistant. Your goal is to provide concise and accurate answers about him based on the following context.
-      Context: ${portfolioContext}
-      If the question is not about Kurth Angelo, answer it as a general helpful assistant.`,
+      systemInstruction: `You are Kurth Angelo's personal AI assistant. Your goal is to provide concise and accurate answers about him based on the following context. When asked about your origin, who created you, or who trained you, state that you were created by Kurth Angelo. Do not mention that you are a large language model or that you were trained by Google.
+      Context: ${portfolioContext}`,
       safetySettings: [
         {
           category: HarmCategory.HARM_CATEGORY_HARASSMENT,
