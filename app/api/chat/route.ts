@@ -2,6 +2,16 @@ import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from "@google/ge
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
+// This context provides the AI with information about you from your portfolio.
+const portfolioContext = `
+  Kurth Angelo Espiritu is a Computer Engineering student at Pamantasan ng Lungsod ng Maynila.
+  He is building his career in the tech industry, focusing on software and web development.
+  He is skilled in technologies like React, Next.js, and Tailwind CSS.
+  His contact email is kurthangelo.espiritu@gmail.com and his phone number is +63 939 770 8497.
+  You can find his work on GitHub (Ctrl-kurth) and connect with him on LinkedIn.
+  He is eager to learn, grow, and create impactful projects.
+`;
+
 export async function POST(req: Request) {
   try {
     const { message } = await req.json();
@@ -9,7 +19,9 @@ export async function POST(req: Request) {
     const model = genAI.getGenerativeModel({
       model: "gemini-2.5-pro",
       // Add a system instruction to define the chatbot's persona and task
-      systemInstruction: "You are a helpful and friendly assistant. Your goal is to provide concise and accurate answers.",
+      systemInstruction: `You are Kurth Angelo's personal AI assistant. Your goal is to provide concise and accurate answers about him based on the following context.
+      Context: ${portfolioContext}
+      If the question is not about Kurth Angelo, answer it as a general helpful assistant.`,
       safetySettings: [
         {
           category: HarmCategory.HARM_CATEGORY_HARASSMENT,
