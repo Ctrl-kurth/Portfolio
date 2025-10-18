@@ -1,4 +1,5 @@
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import Navbar from './components/navbar';
 import './globals.css';
 import HeroSection from './components/hero-section';
@@ -8,17 +9,18 @@ import Footer from './components/Footer';
 import About from './components/about';
 import Contact from './components/contact';
 import AnimateOnScroll from './components/AnimateOnScroll';
-import LightRays from './components/LightRays';
 
 import Chatbot from './components/Chatbot';
 
 const Home = () => {
+  const [showContactModal, setShowContactModal] = useState(false);
+
+  const openContactModal = () => setShowContactModal(true);
+  const closeContactModal = () => setShowContactModal(false);
+
   return (
     <>
-      <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0 }}>
-        <LightRays />
-      </div>
-      <Navbar />
+      <Navbar onContactClick={openContactModal} />
       <AnimateOnScroll>
         <HeroSection />
       </AnimateOnScroll>
@@ -31,9 +33,7 @@ const Home = () => {
       <AnimateOnScroll>
         <Projects />
       </AnimateOnScroll>
-      <AnimateOnScroll>
-        <Contact showModal={false} closeModal={() => {}} />
-      </AnimateOnScroll>
+      <Contact showModal={showContactModal} closeModal={closeContactModal} />
       <Footer />
       <Chatbot />
     </>

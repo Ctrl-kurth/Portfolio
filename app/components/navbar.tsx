@@ -1,21 +1,15 @@
-"use client"
+'use client'
 import React, { useState } from 'react';
-import Contact from './contact';
 
-const Navbar = () => {
+interface NavbarProps {
+  onContactClick: () => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [showContactModal, setShowContactModal] = useState(false);
-
-  const handleContactClick = () => {
-    setShowContactModal(true);
-  };
-
-  const closeContactModal = () => {
-    setShowContactModal(false);
-  };
 
   return (
-  <nav className="text-white px-4 py-3">
+    <nav className="text-white px-4 py-3">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo only */}
         <div>
@@ -35,7 +29,7 @@ const Navbar = () => {
               <a href="#about" className="hover:text-white">About</a>
               <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
-            <li className="relative group cursor-pointer" onClick={handleContactClick}>
+            <li className="relative group cursor-pointer" onClick={onContactClick}>
               <span className="hover:text-white">Contact</span>
               <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
@@ -55,16 +49,15 @@ const Navbar = () => {
         </div>
       </div>
       {isOpen && (
-        <div className="md:hidden mt-4">
-          <ul className="flex flex-col gap-4">
-            <li className="hover:text-gray-300 cursor-pointer">Home</li>
-            <li className="hover:text-gray-300 cursor-pointer"><a href="#about">About</a></li>
-            <li className="hover:text-gray-300 cursor-pointer" onClick={handleContactClick}>Contact</li>
-            <li className="hover:text-gray-300 cursor-pointer">Project</li>
+        <div className="md:hidden mt-2 bg-gray-900/70 backdrop-blur-md rounded-lg border border-gray-700">
+          <ul className="flex flex-col gap-2 p-2">
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer">Home</li>
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="#about">About</a></li>
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer" onClick={onContactClick}>Contact</li>
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer">Project</li>
           </ul>
         </div>
       )}
-      <Contact showModal={showContactModal} closeModal={closeContactModal} />
     </nav>
   );
 };
