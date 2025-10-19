@@ -11,6 +11,10 @@ const portfolioContext = `
   You can find his work on GitHub (Ctrl-kurth) and connect with him on LinkedIn.
   He is eager to learn, grow, and create impactful projects.
   He is in a 5-year relationship with his girlfriend, Retchel Ann Bedro. She is a 23-year-old Cum Laude graduate from Pamantasan ng Lungsod ng Maynila and is now working at Grand Dragon Enterprise Inc. She is a very supportive and loving partner.
+  He has built projects like MicroView AI, an advanced Raspberry Pi–based urine microscopy system integrated with large vision–language models (VLMs), and his personal portfolio website.
+  He aims to become a professional software engineer and contribute to innovative tech solutions.
+  He is a college graduating in 2025 and is looking for opportunities in software development and engineering.
+  He has built his own personal portfolio website to showcase his skills and projects, featuring an AI-powered chatbot assistant for real-time interaction.
 `;
 
 export async function POST(req: Request) {

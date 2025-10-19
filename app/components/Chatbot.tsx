@@ -39,22 +39,48 @@ const Chatbot = () => {
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let fullResponse = "";
-
+      
       setChatHistory(prev => [...prev, { role: "model", parts: [{ text: "" }] }]);
 
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        
-        fullResponse += decoder.decode(value, { stream: true });
-
-        setChatHistory(prev => {
-          const newHistory = [...prev];
-          newHistory[newHistory.length - 1].parts[0].text = fullResponse;
-          return newHistory;
+      const typeChunk = (chunk: string) => {
+        return new Promise<void>(resolve => {
+          const sanitizedChunk = chunk.replace(/undefined|null/gi, '');
+          let i = 0;
+          const type = () => {
+            if (i < sanitizedChunk.length) {
+              const char = sanitizedChunk[i];
+              setChatHistory(prev => {
+                return prev.map((chatItem, index) => {
+                  if (index === prev.length - 1 && chatItem.role === 'model') {
+                    return {
+                      ...chatItem,
+                      parts: [{ text: chatItem.parts[0].text + char }],
+                    };
+                  }
+                  return chatItem;
+                });
+              });
+              i++;
+              setTimeout(type, 30);
+            } else {
+              resolve();
+            }
+          };
+          type();
         });
-      }
+      };
+
+      const processStream = async () => {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          const chunkText = decoder.decode(value, { stream: true });
+          await typeChunk(chunkText);
+        }
+      };
+
+      await processStream();
+
     } catch (error) {
       console.error("Error fetching response:", error);
       setChatHistory(prev => [...prev, { role: "model", parts: [{ text: "Sorry, something went wrong." }] }]);
