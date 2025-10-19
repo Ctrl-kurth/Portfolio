@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
               <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
             <li className="relative group cursor-pointer">
-              <span className="hover:text-white">Project</span>
+              <a href="#projects" className="hover:text-white">Project</a>
               <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </li>
           </ul>
@@ -54,7 +54,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer">Home</li>
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="#about">About</a></li>
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer" onClick={onContactClick}>Contact</li>
-            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer">Project</li>
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="#projects">Project</a></li>
           </ul>
         </div>
       )}

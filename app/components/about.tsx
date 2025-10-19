@@ -18,9 +18,7 @@ const About = () => {
           </div>
           <div className="md:w-2/3 text-center md:text-left" style={{ textAlign: 'justify' }}>
             <p className="text-lg mb-4 text-white">
-              Hello, I’m Kurth Angelo Espiritu, a dedicated Computer Engineering student at Pamantasan ng Lungsod ng Maynila. I am currently focused on building a strong foundation in the field of technology as I prepare to pursue a career in software and web development.
-
-While I am still in the early stages of my journey, I am actively learning and exploring various areas such as programming, web technologies, and system design. I am committed to continuous growth, and I look forward to creating impactful projects and gaining practical experience that will contribute to my development as a future tech professional.
+              Driven by an engineer’s approach to problem-solving, my work in the Computer Engineering program at Pamantasan ng Lungsod ng Maynila is centered on creating practical and impactful software. I leverage academic projects to build a strong technical foundation, consistently focusing on designing efficient and scalable solutions. My objective is to bring this systems-level perspective and commitment to quality to a forward-thinking development team.
             </p>
             <div className="flex flex-col md:flex-row justify-center md:justify-start space-y-4 md:space-y-0 md:space-x-8">
               <div>
