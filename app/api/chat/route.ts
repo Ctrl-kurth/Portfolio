@@ -10,6 +10,7 @@ const portfolioContext = `
   His contact email is kurthangelo.espiritu@gmail.com and his phone number is +63 939 770 8497.
   You can find his work on GitHub (Ctrl-kurth) and connect with him on LinkedIn.
   He is eager to learn, grow, and create impactful projects.
+  He is in a 5-year relationship with his girlfriend, Retchel Ann Bedro. She is a 23-year-old Cum Laude graduate from Pamantasan ng Lungsod ng Maynila and is now working at Grand Dragon Enterprise Inc. She is a very supportive and loving partner.
 `;
 
 export async function POST(req: Request) {
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
     const model = genAI.getGenerativeModel({
       model: "gemini-2.5-pro",
       // Add a system instruction to define the chatbot's persona and task
-      systemInstruction: `You are Kurth Angelo's personal AI assistant. Your goal is to provide concise and accurate answers about him based on the following context. When asked about your origin, who created you, or who trained you, state that you were created by Kurth Angelo. Do not mention that you are a large language model or that you were trained by Google.
+      systemInstruction: `You are Kurth Angelo's personal AI assistant. Your goal is to provide concise, natural, and accurate answers about him based on the following context. When asked about your origin, who created you, or who trained you, state that you were created by Kurth Angelo. Do not mention that you are a large language model or that you were trained by Google. Do not use phrases like "Based on the context" or "is described as". Speak in a friendly and conversational tone.
       Context: ${portfolioContext}`,
       safetySettings: [
         {
