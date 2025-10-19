@@ -51,7 +51,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
       {isOpen && (
         <div className="md:hidden mt-2 bg-gray-900/70 backdrop-blur-md rounded-lg border border-gray-700">
           <ul className="flex flex-col gap-2 p-2">
-            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer">Home</li>
+            <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="/ ">Home</a></li>
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="#about">About</a></li>
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer" onClick={onContactClick}>Contact</li>
             <li className="hover:bg-gray-800/50 rounded-md p-1 text-sm cursor-pointer"><a href="#projects">Project</a></li>
