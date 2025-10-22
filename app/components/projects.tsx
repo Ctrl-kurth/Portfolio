@@ -17,7 +17,7 @@ const Projects: React.FC = () => {
               <p className="text-gray-600 dark:text-gray-400 mb-4">An advanced Raspberry Pi–based urine microscopy system integrated with large vision–language models (VLMs). It intelligently captures, analyzes, and classifies microscopic sediments in real time, generating comprehensive diagnostic reports with enhanced accuracy and efficiency. Designed for accessibility and scalability, it empowers laboratories and clinics with cost-effective, AI-driven diagnostic automation</p>
               <div className="mb-4">
                 <p className="text-sm text-gray-500 dark:text-gray-400 font-semibold">Tech Stack:</p>
-                <p className="text-gray-600 dark:text-gray-300">Next.js, Gemini 1.5 Pro API, Tailwind CSS, Node.js</p>
+                <p className="text-gray-600 dark:text-gray-300">Next.js, Gemini 2.5 Pro API, Tailwind CSS, Node.js</p>
               </div>
               <div className="flex justify-between items-center">
                 <a href="https://microview-ai.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Live Demo →</a>
@@ -31,7 +31,7 @@ const Projects: React.FC = () => {
               <p className="text-gray-600 dark:text-gray-400 mb-4">A modern, responsive personal portfolio website designed to showcase technical skills and featured projects. Built with a contemporary tech stack to ensure fast performance, elegant dark-themed design, and a smooth, interactive user experience across all devices. It also features an integrated AI-powered chatbot assistant for real-time interaction and enhanced user engagement.</p>
               <div className="mb-4">
                 <p className="text-sm text-gray-500 dark:text-gray-400 font-semibold">Tech Stack:</p>
-                <p className="text-gray-600 dark:text-gray-300">Next.js, TypeScript, Tailwind CSS</p>
+                <p className="text-gray-600 dark:text-gray-300">Next.js, Gemini 2.5 Pro API,TypeScript, Tailwind CSS</p>
               </div>
               <div className="flex justify-between items-center">
                 <a href="#" className="text-blue-600 hover:underline">Live Demo →</a>

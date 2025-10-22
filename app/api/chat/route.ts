@@ -15,6 +15,9 @@ const portfolioContext = `
   He aims to become a professional software engineer and contribute to innovative tech solutions.
   He is a college graduating in 2025 and is looking for opportunities in software development and engineering.
   He has built his own personal portfolio website to showcase his skills and projects, featuring an AI-powered chatbot assistant for real-time interaction.
+  He lives in Manila, Philippines.
+  He enjoys playing online video games like valorant , coding, and spending time with friends and family.
+  His favorite group of friend is "Uukol's" named with alliana, andrea, jamie, dela, kyle, dino, vishnu and others. and the friendship started in year 2019.
 `;
 
 export async function POST(req: Request) {

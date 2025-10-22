@@ -14,13 +14,17 @@ import Chatbot from './components/Chatbot';
 
 const Home = () => {
   const [showContactModal, setShowContactModal] = useState(false);
+  const [showChatbot, setShowChatbot] = useState(false);
 
   const openContactModal = () => setShowContactModal(true);
   const closeContactModal = () => setShowContactModal(false);
 
+  const openChatbot = () => setShowChatbot(true);
+  const closeChatbot = () => setShowChatbot(false);
+
   return (
     <>
-      <Navbar onContactClick={openContactModal} />
+      <Navbar onContactClick={openContactModal} onChatbotClick={openChatbot} />
       <AnimateOnScroll>
         <HeroSection />
       </AnimateOnScroll>
@@ -35,7 +39,7 @@ const Home = () => {
       </AnimateOnScroll>
       <Contact showModal={showContactModal} closeModal={closeContactModal} />
       <Footer />
-      <Chatbot />
+      <Chatbot isOpen={showChatbot} onClose={closeChatbot} />
     </>
   );
 };
