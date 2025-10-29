@@ -1,6 +1,6 @@
 import React from 'react';
-import { FaHtml5, FaCss3Alt, FaJsSquare, FaPython, FaReact, FaGitAlt, FaGithub } from 'react-icons/fa';
-import { SiTypescript, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
+import { FaHtml5, FaCss3Alt, FaJsSquare, FaPython, FaReact, FaGitAlt, FaGithub, FaNodeJs } from 'react-icons/fa';
+import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiExpress } from 'react-icons/si';
 
 const techItems = [
   { name: 'HTML5', icon: <FaHtml5 className="text-orange-500" /> },
@@ -11,6 +11,9 @@ const techItems = [
   { name: 'React', icon: <FaReact className="text-cyan-400" /> },
   { name: 'Next.js', icon: <SiNextdotjs className="text-black dark:text-white" /> },
   { name: 'Tailwind CSS', icon: <SiTailwindcss className="text-cyan-500" /> },
+  { name: 'Node.js', icon: <FaNodeJs className="text-green-600" /> },
+  { name: 'Express.js', icon: <SiExpress className="text-gray-600 dark:text-gray-300" /> },
+  { name: 'MongoDB', icon: <SiMongodb className="text-green-500" /> },
   { name: 'Git', icon: <FaGitAlt className="text-orange-600" /> },
   { name: 'GitHub', icon: <FaGithub className="text-gray-800 dark:text-white" /> },
 ];
