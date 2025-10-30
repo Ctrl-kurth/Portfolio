@@ -22,7 +22,7 @@ const TechStack: React.FC = () => {
   return (
     <section className="py-16">
       <div className="max-w-6xl mx-auto">
-  <h2 className="text-5xl font-bold text-center text-black dark:text-white mt-12 mb-12">
+  <h2 className="text-5xl font-bold text-center text-white mt-12 mb-12">
           Tech Stack
         </h2>
         <div className="flex flex-wrap justify-center gap-10">
