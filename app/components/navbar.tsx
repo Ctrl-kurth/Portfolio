@@ -10,6 +10,20 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleNavClick = () => {
+    setIsOpen(false);
+  };
+
+  const handleContactClick = () => {
+    onContactClick();
+    setIsOpen(false);
+  };
+
+  const handleChatbotClick = () => {
+    onChatbotClick();
+    setIsOpen(false);
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 pt-4 font-sans">
       {/* Desktop Navbar */}
@@ -60,13 +74,13 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
       {isOpen && (
         <div className="md:hidden mt-2 mx-4 bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] rounded-2xl border border-white/10 shadow-lg">
           <ul className="flex flex-col gap-1 p-2 text-[#e0e0e0] font-medium">
-            <li><a href="#" className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">Home</a></li>
-            <li><a href="#about" className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">About</a></li>
-            <li onClick={onContactClick}><span className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block cursor-pointer">Contact</span></li>
-            <li><a href="#projects" className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">Project</a></li>
+            <li><a href="#" onClick={handleNavClick} className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">Home</a></li>
+            <li><a href="#about" onClick={handleNavClick} className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">About</a></li>
+            <li onClick={handleContactClick}><span className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block cursor-pointer">Contact</span></li>
+            <li><a href="#projects" onClick={handleNavClick} className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">Project</a></li>
             <li className="mt-2">
               <button 
-                onClick={onChatbotClick}
+                onClick={handleChatbotClick}
                 className="bg-white text-black font-medium w-full py-2 px-4 rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.2)]"
               >
                 Chat with me
