@@ -9,13 +9,13 @@ const techItems = [
   { name: 'TypeScript', icon: <SiTypescript className="text-blue-600" /> },
   { name: 'Python', icon: <FaPython className="text-blue-400" /> },
   { name: 'React', icon: <FaReact className="text-cyan-400" /> },
-  { name: 'Next.js', icon: <SiNextdotjs className="text-black dark:text-white" /> },
+  { name: 'Next.js', icon: <SiNextdotjs className="text-white" /> },
   { name: 'Tailwind CSS', icon: <SiTailwindcss className="text-cyan-500" /> },
   { name: 'Node.js', icon: <FaNodeJs className="text-green-600" /> },
-  { name: 'Express.js', icon: <SiExpress className="text-gray-600 dark:text-gray-300" /> },
+  { name: 'Express.js', icon: <SiExpress className="text-gray-300" /> },
   { name: 'MongoDB', icon: <SiMongodb className="text-green-500" /> },
   { name: 'Git', icon: <FaGitAlt className="text-orange-600" /> },
-  { name: 'GitHub', icon: <FaGithub className="text-gray-800 dark:text-white" /> },
+  { name: 'GitHub', icon: <FaGithub className="text-white" /> },
 ];
 
 const TechStack: React.FC = () => {
