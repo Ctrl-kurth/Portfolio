@@ -8,7 +8,7 @@ const portfolioContext = `
   He is building his career in the tech industry, focusing on software and web development.
   He is skilled in technologies like React, Next.js, Tailwind CSS, TypeScript, Node.js, and modern web development frameworks.
   His contact email is kurthangeloespiritu022@gmail.com and his phone number is +63 939 770 8497.
-  You can find his work on GitHub (Ctrl-kurth) and connect with him on LinkedIn.
+  You can find his work on GitHub (Ctrl-kurth) and connect with him on LinkedIn. (Kurth Angelo Espiritu)
   He is eager to learn, grow, and create impactful projects.
   He is in a 5-year relationship with his girlfriend, Retchel Ann Bedro. She is a 23-year-old Cum Laude graduate from Pamantasan ng Lungsod ng Maynila and is now working at Grand Dragon Enterprise Inc. She is a very supportive and loving partner.
   He has built projects like MicroView AI, an advanced Raspberry Pi–based urine microscopy system integrated with large vision–language models (VLMs), and his personal portfolio website.

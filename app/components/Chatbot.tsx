@@ -17,6 +17,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose }) => {
   const [loading, setLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Initial welcome message with suggestions
   const initialMessage = {
@@ -52,6 +53,30 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose }) => {
       scrollToBottom();
     }
   }, [chatHistory, isOpen]);
+
+  // Handle mobile viewport adjustments - only lock scroll on mobile
+  useEffect(() => {
+    if (isOpen && typeof window !== 'undefined') {
+      const isMobile = window.innerWidth <= 768;
+      
+      if (isMobile) {
+        // Prevent body scroll on mobile when chatbot is open
+        document.body.classList.add('modal-open');
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.height = '100%';
+        
+        return () => {
+          document.body.classList.remove('modal-open');
+          document.body.style.overflow = '';
+          document.body.style.position = '';
+          document.body.style.width = '';
+          document.body.style.height = '';
+        };
+      }
+    }
+  }, [isOpen]);
 
   const handleSuggestionClick = (suggestion: string) => {
     setMessage(suggestion);
@@ -212,6 +237,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose }) => {
 
         <form onSubmit={handleSubmit} className="chatbot-input-container">
           <input
+            ref={inputRef}
             type="text"
             className="chatbot-input"
             value={message}
@@ -219,6 +245,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen, onClose }) => {
             placeholder="Ask anything..."
             disabled={loading}
             maxLength={1000}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck="false"
           />
           <button
             type="submit"
