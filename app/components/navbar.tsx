@@ -27,7 +27,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 pt-4 font-sans">
       {/* Desktop Navbar */}
-      <div className="max-w-fit mx-auto px-2 py-1 flex items-center justify-between bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] rounded-full border border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+      <div className="max-w-fit mx-auto px-2 py-1 flex items-center justify-between bg-black rounded-full border border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
         <div className="flex items-center">
           <Image 
             src="/logo-new.png" 
@@ -76,7 +76,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
 
       {/* Mobile Navbar */}
       {isOpen && (
-        <div className="md:hidden mt-2 mx-4 bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] rounded-2xl border border-white/10 shadow-lg">
+        <div className="md:hidden mt-2 mx-4 bg-black rounded-2xl border border-white/10 shadow-lg">
           <ul className="flex flex-col gap-1 p-2 text-[#e0e0e0] font-medium">
             <li><a href="#" onClick={handleNavClick} className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">Home</a></li>
             <li><a href="#about" onClick={handleNavClick} className="hover:bg-white/10 rounded-lg p-2 transition-colors duration-300 block">About</a></li>
