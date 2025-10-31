@@ -54,8 +54,12 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
             <li>
               <button 
                 onClick={onChatbotClick}
-                className="bg-white text-black font-medium py-1.5 px-4 rounded-full transition-transform duration-300 ease-in-out transform hover:scale-105 shadow-[0_1px_4px_rgba(0,0,0,0.2)] ml-2"
+                className="bg-white text-black font-medium py-1.5 px-4 rounded-full transition-transform duration-300 ease-in-out transform hover:scale-105 shadow-[0_1px_4px_rgba(0,0,0,0.2)] ml-2 flex items-center gap-2"
               >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
                 Chat with Me
               </button>
             </li>
@@ -81,8 +85,12 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, onChatbotClick }) => {
             <li className="mt-2">
               <button 
                 onClick={handleChatbotClick}
-                className="bg-white text-black font-medium w-full py-2 px-4 rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.2)]"
+                className="bg-white text-black font-medium w-full py-2 px-4 rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.2)] flex items-center justify-center gap-2"
               >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
                 Chat with me
               </button>
             </li>
