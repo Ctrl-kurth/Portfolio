@@ -62,7 +62,7 @@ const TextType = ({
   };
 
   const getCurrentTextColor = () => {
-    if (textColors.length === 0) return "#ffffff";
+    if (textColors.length === 0) return undefined;
     return textColors[currentTextIndex % textColors.length];
   };
 
@@ -181,7 +181,7 @@ const TextType = ({
       className: `inline-block whitespace-pre-wrap tracking-tight ${className}`,
       ...props,
     },
-    <span className="inline" style={{ color: getCurrentTextColor() }}>
+    <span className="inline" {...(textColors.length > 0 ? { style: { color: getCurrentTextColor() } } : {})}>
       {displayedText}
     </span>,
     showCursor && (

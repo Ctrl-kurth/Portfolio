@@ -1,25 +1,173 @@
 @import "tailwindcss";
 
+/* Vercel-inspired Theme Tokens */
+:root.dark {
+  --background: #000000;
+  --foreground: #ededed;
+  --border: #222222;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  --card-bg: #0a0a0a;
+  --card-border: #1e1e1e;
+  --hover-bg: #141414;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --navbar-bg: rgba(10, 10, 10, 0.75);
+  --footer-bg: #050505;
+  --input-bg: #0a0a0a;
+  --input-border: #262626;
+  --button-primary: #ffffff;
+  --button-primary-text: #000000;
+  
+  /* Chatbot colors */
+  --chat-bg: #0a0a0a;
+  --chat-header-bg: #121212;
+  --chat-border: #222222;
+  --chat-user-msg: #ffffff;
+  --chat-user-text: #000000;
+  --chat-ai-msg: #141414;
+  --chat-ai-text: #ededed;
+  --chat-input-bg: #000000;
+  --chat-button-bg: #ffffff;
+  --chat-button-text: #000000;
+  
+  /* Light rays for dark mode */
+  --rays-color: #ffffff;
+  --rays-opacity: 0.25;
+}
+
+/* Light Theme */
+:root.light {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --border: #e4e4e7;
+  --accent: #2563eb;
+  --accent-glow: rgba(37, 99, 235, 0.1);
+  --card-bg: #ffffff;
+  --card-border: #e4e4e7;
+  --hover-bg: #f4f4f5;
+  --text-secondary: #71717a;
+  --text-muted: #a1a1aa;
+  --shadow: rgba(0, 0, 0, 0.05);
+  --navbar-bg: rgba(255, 255, 255, 0.8);
+  --footer-bg: #fafafa;
+  --input-bg: #ffffff;
+  --input-border: #e4e4e7;
+  --button-primary: #09090b;
+  --button-primary-text: #ffffff;
+  
+  /* Chatbot colors */
+  --chat-bg: #ffffff;
+  --chat-header-bg: #f4f4f5;
+  --chat-border: #e4e4e7;
+  --chat-user-msg: #09090b;
+  --chat-user-text: #ffffff;
+  --chat-ai-msg: #f4f4f5;
+  --chat-ai-text: #09090b;
+  --chat-input-bg: #fafafa;
+  --chat-button-bg: #09090b;
+  --chat-button-text: #ffffff;
+  
+  /* Light rays for light mode */
+  --rays-color: #3b82f6;
+  --rays-opacity: 0.2;
+}
+
+/* Default fallback to dark mode */
 :root {
   --background: #000000;
   --foreground: #ededed;
-  --border: #333;
-  --accent: #60a5fa;
-  --card-bg: #171717;
-  --color-background: #000000;
-  --color-foreground: #ededed;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-border: #333;
-  --color-accent: #60a5fa;
-  --color-card-bg: #171717;
+  --border: #222222;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  --card-bg: #0a0a0a;
+  --card-border: #1e1e1e;
+  --hover-bg: #141414;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --navbar-bg: rgba(10, 10, 10, 0.75);
+  --footer-bg: #050505;
+  --input-bg: #0a0a0a;
+  --input-border: #262626;
+  --button-primary: #ffffff;
+  --button-primary-text: #000000;
+  
+  --chat-bg: #0a0a0a;
+  --chat-header-bg: #121212;
+  --chat-border: #222222;
+  --chat-user-msg: #ffffff;
+  --chat-user-text: #000000;
+  --chat-ai-msg: #141414;
+  --chat-ai-text: #ededed;
+  --chat-input-bg: #000000;
+  --chat-button-bg: #ffffff;
+  --chat-button-text: #000000;
+  
+  --rays-color: #ffffff;
+  --rays-opacity: 0.25;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
   background: var(--background) !important;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  scroll-behavior: smooth;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Background Grid Pattern */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+:root.light .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Hero Title Name Contrast */
+.hero-title-name {
+  color: #09090b;
+}
+
+:root.dark .hero-title-name {
+  background: linear-gradient(to right, #ffffff, #e4e4e7, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow Utilities */
+.glow-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent 60%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* Prevent scrolling when modal/chatbot is open on mobile */
@@ -29,3 +177,66 @@ body.modal-open {
   width: 100%;
   height: 100%;
 }
+
+/* Theme Toggle Button Styles */
+.theme-toggle-button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 100;
+}
+
+:root.dark .theme-toggle-button {
+  background: #141414;
+  color: #fbbf24;
+  border: 1px solid #262626;
+}
+
+:root.dark .theme-toggle-button:hover {
+  background: #1e1e1e;
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+}
+
+:root.light .theme-toggle-button {
+  background: #ffffff;
+  color: #1e40af;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+:root.light .theme-toggle-button:hover {
+  background: #f4f4f5;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+}
+
+.theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle-button:active .theme-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.sun-icon,
+.moon-icon {
+  transition: opacity 0.3s ease;
+}
+
+/* Light Rays Container Theme Adaptation */
+.light-rays-container {
+  opacity: var(--rays-opacity);
+  transition: opacity 0.5s ease;
+}
+

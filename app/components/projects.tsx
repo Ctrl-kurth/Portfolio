@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import AnimateOnScroll from './AnimateOnScroll';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
@@ -9,6 +10,8 @@ const projectsData = [
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "https://task-mateai.vercel.app/",
     githubLink: "https://github.com/Ctrl-kurth",
+    desktopImage: "/projects/taskmate_desktop.png",
+    mobileImage: "/projects/taskmate_mobile.png",
     delay: 0
   },
   {
@@ -17,7 +20,19 @@ const projectsData = [
     techStack: ["Next.js", "AI Integration", "Tailwind CSS", "Node.js"],
     liveLink: "https://microview-ai.vercel.app/",
     githubLink: "https://github.com/Ctrl-kurth",
+    desktopImage: "/projects/microview_desktop.png",
+    mobileImage: "/projects/microview_mobile.png",
     delay: 0.2
+  },
+  {
+    title: "CMPH Pickleball",
+    description: "A comprehensive pickleball coaching & booking platform for Coach Marvin. Features real-time instructor session scheduling, tier-based group/solo bookings, video technique highlight showcases, and email-based player registration status tracking.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    liveLink: "https://cma-pickleball.vercel.app",
+    githubLink: "https://github.com/Ctrl-kurth",
+    desktopImage: "/projects/cmph_desktop.png",
+    mobileImage: "/projects/cmph_mobile.png",
+    delay: 0.4
   },
   {
     title: "Personal Portfolio",
@@ -25,53 +40,166 @@ const projectsData = [
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "#",
     githubLink: "https://github.com/Ctrl-kurth",
-    delay: 0.4
+    desktopImage: "/projects/portfolio_desktop.png",
+    mobileImage: "/projects/portfolio_mobile.png",
+    delay: 0.6
   }
 ];
 
+interface ProjectDevicePreviewProps {
+  title: string;
+  desktopImage: string;
+  mobileImage: string;
+}
+
+const ProjectDevicePreview: React.FC<ProjectDevicePreviewProps> = ({ title, desktopImage, mobileImage }) => {
+  const [activeDevice, setActiveDevice] = useState<'desktop' | 'mobile'>('desktop');
+
+  return (
+    <div className="relative w-full aspect-[16/10] mb-6 rounded-2xl bg-black/60 dark:bg-white/[0.02] border border-white/10 overflow-hidden flex flex-col p-3 sm:p-4 group-hover:border-blue-500/30 transition-all">
+      
+      {/* Window Controls & Viewport Switcher Header */}
+      <div className="flex items-center justify-between mb-3 px-1 z-10 flex-shrink-0">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/70 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-green-500/70 inline-block" />
+          <span className="ml-2 text-[10px] font-mono text-zinc-400 truncate opacity-80 hidden sm:inline-block">
+            {title.toLowerCase().replace(/\s+/g, '')}.app
+          </span>
+        </div>
+
+        {/* Viewport Switcher Buttons */}
+        <div className="flex items-center gap-1 bg-black/80 dark:bg-white/5 border border-white/10 p-0.5 rounded-full shadow-inner">
+          <button
+            onClick={() => setActiveDevice('desktop')}
+            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${
+              activeDevice === 'desktop'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+            title="View Laptop/Desktop View"
+          >
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" strokeWidth="2"/>
+              <line x1="8" y1="21" x2="16" y2="21" strokeWidth="2"/>
+            </svg>
+            Laptop
+          </button>
+          <button
+            onClick={() => setActiveDevice('mobile')}
+            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${
+              activeDevice === 'mobile'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+            title="View Mobile View"
+          >
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="3" strokeWidth="2"/>
+              <line x1="12" y1="18" x2="12" y2="18" strokeWidth="3" strokeLinecap="round"/>
+            </svg>
+            Mobile
+          </button>
+        </div>
+      </div>
+
+      {/* Screen Frame Display Area */}
+      <div className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
+        {activeDevice === 'desktop' ? (
+          /* Desktop Screen - Full Width & Spacious */
+          <div className="relative w-full h-full rounded-lg bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden flex flex-col transition-all duration-300">
+            <div className="relative flex-1 overflow-hidden bg-black">
+              <Image
+                src={desktopImage}
+                alt={`${title} Laptop View`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+        ) : (
+          /* Mobile Screen - Centered iPhone Frame */
+          <div className="relative h-full aspect-[9/18] bg-black border-2 border-zinc-700/90 rounded-[20px] shadow-2xl overflow-hidden flex flex-col transition-all duration-300">
+            <div className="h-3 bg-zinc-950 flex justify-center items-center flex-shrink-0">
+              <div className="w-7 h-1 bg-zinc-800 rounded-full" />
+            </div>
+            <div className="relative flex-1 overflow-hidden bg-black">
+              <Image
+                src={mobileImage}
+                alt={`${title} Mobile View`}
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+    </div>
+  );
+};
+
 const Projects: React.FC = () => {
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      {/* Background elements for depth */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative transition-colors duration-300">
+      {/* Background Depth Effects */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-7xl pointer-events-none overflow-hidden">
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[140px]" />
+        <div className="absolute bottom-1/3 right-1/4 w-[500px] h-[500px] bg-indigo-600/5 rounded-full blur-[140px]" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         <AnimateOnScroll>
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--foreground)] mb-4">
               Featured Projects
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+            <div className="w-12 h-1 bg-blue-500 rounded-full mx-auto mb-4" />
+            <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
               A selection of projects that showcase my passion for building innovative and user-centric solutions.
             </p>
           </div>
         </AnimateOnScroll>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {projectsData.map((project, index) => (
             <AnimateOnScroll key={index} delay={project.delay}>
-              <div className="group relative h-full rounded-2xl border border-white/10 bg-[#1a2332]/80 backdrop-blur-xl p-6 transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10">
-                {/* Gradient overlay on hover */}
-                <div className="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="group relative h-full flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] backdrop-blur-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_25px_60px_rgba(0,0,0,0.5)] overflow-hidden">
+                
+                {/* Subtle Hover Gradient Glow */}
+                <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
 
                 <div className="flex flex-col h-full">
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
+                  
+                  {/* Interactive Laptop / Mobile Viewport Device Showcase */}
+                  <ProjectDevicePreview
+                    title={project.title}
+                    desktopImage={project.desktopImage}
+                    mobileImage={project.mobileImage}
+                  />
 
-                  <p className="text-gray-400 mb-6 flex-grow leading-relaxed text-sm md:text-base">
+                  {/* Card Header & Title */}
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] group-hover:text-blue-400 transition-colors">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  {/* Project Description */}
+                  <p className="text-[var(--text-secondary)] mb-6 flex-grow leading-relaxed text-sm sm:text-base font-normal">
                     {project.description}
                   </p>
 
+                  {/* Tech Tags */}
                   <div className="mb-6">
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1 text-xs font-medium text-blue-300 bg-blue-500/10 rounded-full border border-blue-500/20 transition-colors hover:bg-blue-500/20 hover:border-blue-500/40"
+                          className="px-3 py-1 text-xs font-semibold tracking-tight text-[var(--text-secondary)] bg-white/5 dark:bg-white/[0.04] border border-white/10 rounded-full group-hover:border-white/20 group-hover:text-[var(--foreground)] transition-all duration-200"
                         >
                           {tech}
                         </span>
@@ -79,26 +207,28 @@ const Projects: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 mt-auto pt-4 border-t border-gray-800/50">
+                  {/* Action Links Footer */}
+                  <div className="flex items-center gap-4 mt-auto pt-5 border-t border-[var(--border)]">
                     <a
                       href={project.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm font-medium text-white hover:text-blue-400 transition-colors group/link"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] hover:text-blue-400 transition-colors group/link px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-white/20"
                     >
-                      <FaExternalLinkAlt size={14} className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                      <FaExternalLinkAlt size={12} className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                       Live Demo
                     </a>
                     <a
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors group/github"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--foreground)] transition-colors group/github px-3 py-1.5"
                     >
-                      <FaGithub size={16} className="transition-transform group-hover/github:scale-110" />
+                      <FaGithub size={15} className="transition-transform group-hover/github:scale-110" />
                       Source Code
                     </a>
                   </div>
+
                 </div>
               </div>
             </AnimateOnScroll>
@@ -110,3 +240,7 @@ const Projects: React.FC = () => {
 };
 
 export default Projects;
+
+
+
+
