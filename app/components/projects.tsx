@@ -6,7 +6,7 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 const projectsData = [
   {
     title: "TaskMate AI",
-    duration: "November 2025 – November 2025",
+    duration: "November 2025 – July 2026",
     description: "An intelligent task management system powered by AI that helps you organize, prioritize, and complete your tasks efficiently. Features smart task suggestions, automated scheduling, and AI-driven productivity insights to optimize your workflow and boost productivity.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "https://task-mateai.vercel.app/",
