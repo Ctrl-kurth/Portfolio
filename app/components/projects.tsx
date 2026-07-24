@@ -46,7 +46,7 @@ const projectsData = [
     description: "A modern, responsive personal portfolio website designed to showcase technical skills and featured projects. Built with a contemporary tech stack to ensure fast performance, elegant dark-themed design, and a smooth, interactive user experience across all devices.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "#",
-    displayUrl: "kurth-portfolio.vercel.app",
+    displayUrl: "kurth-espiritu.vercel.app",
     githubLink: "https://github.com/Ctrl-kurth",
     desktopImage: "/projects/portfolio_desktop.png",
     mobileImage: "/projects/portfolio_mobile.png",
