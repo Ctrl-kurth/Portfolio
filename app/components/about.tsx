@@ -29,7 +29,7 @@ const About = () => {
                 <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 opacity-30 group-hover:opacity-75 blur-md transition duration-500" />
                 <div className="relative rounded-3xl border-2 border-white/20 dark:border-white/10 p-1.5 bg-black/60 shadow-2xl">
                   <Image
-                    src="/Me1.png"
+                    src="/me1.png"
                     alt="Profile Picture"
                     width={240}
                     height={320}
