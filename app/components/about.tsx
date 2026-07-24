@@ -6,7 +6,7 @@ const About = () => {
   return (
     <section id="about" className="py-24 relative transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--foreground)]">
@@ -17,23 +17,23 @@ const About = () => {
 
         {/* Card Container */}
         <div className="rounded-3xl border border-[var(--card-border)] bg-[var(--card-bg)] p-8 sm:p-12 shadow-2xl backdrop-blur-xl relative overflow-hidden transition-all duration-300">
-          
+
           {/* Subtle Glow Backdrop */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14 relative z-10">
-            
+
             {/* Profile Avatar Column */}
             <div className="flex-shrink-0">
               <div className="relative group">
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 opacity-30 group-hover:opacity-75 blur-md transition duration-500" />
-                <div className="relative rounded-full border-2 border-white/20 dark:border-white/10 p-1.5 bg-black/60 shadow-2xl">
+                <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 opacity-30 group-hover:opacity-75 blur-md transition duration-500" />
+                <div className="relative rounded-3xl border-2 border-white/20 dark:border-white/10 p-1.5 bg-black/60 shadow-2xl">
                   <Image
-                    src="/Me.png"
+                    src="/Me1.png"
                     alt="Profile Picture"
-                    width={220}
-                    height={220}
-                    className="rounded-full object-cover w-48 h-48 sm:w-56 sm:h-56"
+                    width={240}
+                    height={320}
+                    className="rounded-2xl object-cover w-48 h-64 sm:w-56 sm:h-72"
                   />
                 </div>
               </div>
@@ -47,7 +47,7 @@ const About = () => {
 
               {/* Info Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[var(--border)]">
-                
+
                 {/* Contact Details Card */}
                 <div className="rounded-2xl border border-[var(--border)] bg-black/30 dark:bg-white/[0.02] p-5 hover:border-blue-500/30 transition-all duration-200">
                   <h3 className="font-bold text-sm uppercase tracking-wider text-[var(--foreground)] mb-3 flex items-center gap-2">

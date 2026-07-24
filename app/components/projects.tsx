@@ -6,6 +6,7 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 const projectsData = [
   {
     title: "TaskMate AI",
+    duration: "November 2025 – November 2025",
     description: "An intelligent task management system powered by AI that helps you organize, prioritize, and complete your tasks efficiently. Features smart task suggestions, automated scheduling, and AI-driven productivity insights to optimize your workflow and boost productivity.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "https://task-mateai.vercel.app/",
@@ -16,6 +17,7 @@ const projectsData = [
   },
   {
     title: "MicroView AI",
+    duration: "September 2025 – April 2025",
     description: "An advanced Raspberry Pi–based urine microscopy system integrated with large vision–language models (VLMs). It intelligently captures, analyzes, and classifies microscopic sediments in real time, generating comprehensive diagnostic reports with enhanced accuracy and efficiency.",
     techStack: ["Next.js", "AI Integration", "Tailwind CSS", "Node.js"],
     liveLink: "https://microview-ai.vercel.app/",
@@ -26,6 +28,7 @@ const projectsData = [
   },
   {
     title: "CMPH Pickleball",
+    duration: "April 2026 – Present",
     description: "A comprehensive pickleball coaching & booking platform for Coach Marvin. Features real-time instructor session scheduling, tier-based group/solo bookings, video technique highlight showcases, and email-based player registration status tracking.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     liveLink: "https://cma-pickleball.vercel.app",
@@ -36,6 +39,7 @@ const projectsData = [
   },
   {
     title: "Personal Portfolio",
+    duration: "May 2025 - Present",
     description: "A modern, responsive personal portfolio website designed to showcase technical skills and featured projects. Built with a contemporary tech stack to ensure fast performance, elegant dark-themed design, and a smooth, interactive user experience across all devices.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "#",
@@ -182,10 +186,20 @@ const Projects: React.FC = () => {
                   />
 
                   {/* Card Header & Title */}
-                  <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
+                  <div className="mb-4">
+                    <div className="flex items-start justify-between mb-1.5">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] group-hover:text-blue-400 transition-colors">
+                        {project.title}
+                      </h3>
+                    </div>
+                    {project.duration && (
+                      <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)] opacity-80 flex items-center gap-1.5">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        {project.duration}
+                      </p>
+                    )}
                   </div>
 
                   {/* Project Description */}
