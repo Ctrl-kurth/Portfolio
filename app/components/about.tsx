@@ -27,13 +27,13 @@ const About = () => {
             <div className="flex-shrink-0">
               <div className="relative group">
                 <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 opacity-30 group-hover:opacity-75 blur-md transition duration-500" />
-                <div className="relative rounded-3xl border-2 border-white/20 dark:border-white/10 p-1.5 bg-black/60 shadow-2xl">
+                <div className="relative rounded-3xl border-2 border-white/20 dark:border-white/10 pt-1.5 px-1.5 pb-0 bg-black/60 shadow-2xl overflow-hidden flex items-end justify-center">
                   <Image
                     src="/me1.png"
                     alt="Profile Picture"
                     width={240}
                     height={320}
-                    className="rounded-2xl object-cover w-48 h-64 sm:w-56 sm:h-72"
+                    className="rounded-t-2xl rounded-b-none object-cover w-48 h-64 sm:w-56 sm:h-72"
                   />
                 </div>
               </div>

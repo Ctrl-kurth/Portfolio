@@ -148,6 +148,7 @@ section {
 :root.dark .hero-title-name {
   background: linear-gradient(to right, #ffffff, #e4e4e7, #a1a1aa);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 

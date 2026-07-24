@@ -10,6 +10,7 @@ const projectsData = [
     description: "An intelligent task management system powered by AI that helps you organize, prioritize, and complete your tasks efficiently. Features smart task suggestions, automated scheduling, and AI-driven productivity insights to optimize your workflow and boost productivity.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "https://task-mateai.vercel.app/",
+    displayUrl: "task-mateai.vercel.app",
     githubLink: "https://github.com/Ctrl-kurth",
     desktopImage: "/projects/taskmate_desktop.png",
     mobileImage: "/projects/taskmate_mobile.png",
@@ -17,10 +18,11 @@ const projectsData = [
   },
   {
     title: "MicroView AI",
-    duration: "September 2025 – April 2025",
+    duration: "September 2025 – April 2026",
     description: "An advanced Raspberry Pi–based urine microscopy system integrated with large vision–language models (VLMs). It intelligently captures, analyzes, and classifies microscopic sediments in real time, generating comprehensive diagnostic reports with enhanced accuracy and efficiency.",
     techStack: ["Next.js", "AI Integration", "Tailwind CSS", "Node.js"],
     liveLink: "https://microview-ai.vercel.app/",
+    displayUrl: "microview-ai.vercel.app",
     githubLink: "https://github.com/Ctrl-kurth",
     desktopImage: "/projects/microview_desktop.png",
     mobileImage: "/projects/microview_mobile.png",
@@ -31,7 +33,8 @@ const projectsData = [
     duration: "April 2026 – Present",
     description: "A comprehensive pickleball coaching & booking platform for Coach Marvin. Features real-time instructor session scheduling, tier-based group/solo bookings, video technique highlight showcases, and email-based player registration status tracking.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    liveLink: "https://cma-pickleball.vercel.app",
+    liveLink: "https://cmph-pickleball.vercel.app",
+    displayUrl: "cmph-pickleball.vercel.app",
     githubLink: "https://github.com/Ctrl-kurth",
     desktopImage: "/projects/cmph_desktop.png",
     mobileImage: "/projects/cmph_mobile.png",
@@ -43,6 +46,7 @@ const projectsData = [
     description: "A modern, responsive personal portfolio website designed to showcase technical skills and featured projects. Built with a contemporary tech stack to ensure fast performance, elegant dark-themed design, and a smooth, interactive user experience across all devices.",
     techStack: ["Next.js", "AI Integration", "TypeScript", "Tailwind CSS"],
     liveLink: "#",
+    displayUrl: "kurth-portfolio.vercel.app",
     githubLink: "https://github.com/Ctrl-kurth",
     desktopImage: "/projects/portfolio_desktop.png",
     mobileImage: "/projects/portfolio_mobile.png",
@@ -54,14 +58,15 @@ interface ProjectDevicePreviewProps {
   title: string;
   desktopImage: string;
   mobileImage: string;
+  displayUrl: string;
 }
 
-const ProjectDevicePreview: React.FC<ProjectDevicePreviewProps> = ({ title, desktopImage, mobileImage }) => {
+const ProjectDevicePreview: React.FC<ProjectDevicePreviewProps> = ({ title, desktopImage, mobileImage, displayUrl }) => {
   const [activeDevice, setActiveDevice] = useState<'desktop' | 'mobile'>('desktop');
 
   return (
     <div className="relative w-full aspect-[16/10] mb-6 rounded-2xl bg-black/60 dark:bg-white/[0.02] border border-white/10 overflow-hidden flex flex-col p-3 sm:p-4 group-hover:border-blue-500/30 transition-all">
-      
+
       {/* Window Controls & Viewport Switcher Header */}
       <div className="flex items-center justify-between mb-3 px-1 z-10 flex-shrink-0">
         <div className="flex items-center gap-1.5">
@@ -69,7 +74,7 @@ const ProjectDevicePreview: React.FC<ProjectDevicePreviewProps> = ({ title, desk
           <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70 inline-block" />
           <span className="w-2.5 h-2.5 rounded-full bg-green-500/70 inline-block" />
           <span className="ml-2 text-[10px] font-mono text-zinc-400 truncate opacity-80 hidden sm:inline-block">
-            {title.toLowerCase().replace(/\s+/g, '')}.app
+            {displayUrl}
           </span>
         </div>
 
@@ -77,31 +82,29 @@ const ProjectDevicePreview: React.FC<ProjectDevicePreviewProps> = ({ title, desk
         <div className="flex items-center gap-1 bg-black/80 dark:bg-white/5 border border-white/10 p-0.5 rounded-full shadow-inner">
           <button
             onClick={() => setActiveDevice('desktop')}
-            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${
-              activeDevice === 'desktop'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
+            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${activeDevice === 'desktop'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'text-zinc-400 hover:text-white'
+              }`}
             title="View Laptop/Desktop View"
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" strokeWidth="2"/>
-              <line x1="8" y1="21" x2="16" y2="21" strokeWidth="2"/>
+              <rect x="2" y="3" width="20" height="14" rx="2" strokeWidth="2" />
+              <line x1="8" y1="21" x2="16" y2="21" strokeWidth="2" />
             </svg>
             Laptop
           </button>
           <button
             onClick={() => setActiveDevice('mobile')}
-            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${
-              activeDevice === 'mobile'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
+            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold transition-all duration-200 flex items-center gap-1 cursor-pointer ${activeDevice === 'mobile'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'text-zinc-400 hover:text-white'
+              }`}
             title="View Mobile View"
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <rect x="5" y="2" width="14" height="20" rx="3" strokeWidth="2"/>
-              <line x1="12" y1="18" x2="12" y2="18" strokeWidth="3" strokeLinecap="round"/>
+              <rect x="5" y="2" width="14" height="20" rx="3" strokeWidth="2" />
+              <line x1="12" y1="18" x2="12" y2="18" strokeWidth="3" strokeLinecap="round" />
             </svg>
             Mobile
           </button>
@@ -172,17 +175,18 @@ const Projects: React.FC = () => {
           {projectsData.map((project, index) => (
             <AnimateOnScroll key={index} delay={project.delay}>
               <div className="group relative h-full flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] backdrop-blur-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_25px_60px_rgba(0,0,0,0.5)] overflow-hidden">
-                
+
                 {/* Subtle Hover Gradient Glow */}
                 <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
 
                 <div className="flex flex-col h-full">
-                  
+
                   {/* Interactive Laptop / Mobile Viewport Device Showcase */}
                   <ProjectDevicePreview
                     title={project.title}
                     desktopImage={project.desktopImage}
                     mobileImage={project.mobileImage}
+                    displayUrl={project.displayUrl}
                   />
 
                   {/* Card Header & Title */}
@@ -231,15 +235,6 @@ const Projects: React.FC = () => {
                     >
                       <FaExternalLinkAlt size={12} className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                       Live Demo
-                    </a>
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--foreground)] transition-colors group/github px-3 py-1.5"
-                    >
-                      <FaGithub size={15} className="transition-transform group-hover/github:scale-110" />
-                      Source Code
                     </a>
                   </div>
 
